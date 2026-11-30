@@ -1000,7 +1000,7 @@ function render(){
   app.append(top);
   if (mode==='loading') app.append(h('main',{}, h('div',{class:'note'},bi('Loading the latest plan…','पछिल्लो योजना लोड हुँदैछ…'))));
   const notes = [];
-  if (mode==='offline') notes.push(h('div',{class:'note err'}, bi('Showing a saved copy that may be out of date. The live plan could not be reached.','सुरक्षित प्रति देखाइँदैछ, यो पुरानो हुन सक्छ। लाइभ योजना पुग्न सकिएन।')));
+  if (mode==='offline') notes.push(h('div',{class:'note err'}, bi('Showing a saved copy that may be out of date. The live plan could not be reached.', why==='nodb' ? 'लाइभ योजना खुल्न सकेन। Claude मा साइन इन गरेर पेज फेरि खोल्नुहोस्। हाललाई सुरक्षित प्रति देखाइँदैछ, यो पुरानो हुन सक्छ।' : 'लाइभ योजना पुग्न सकिएन, फेरि प्रयास गरिँदैछ। हाललाई सुरक्षित प्रति देखाइँदैछ, यो पुरानो हुन सक्छ।'), ' ', h('button',{class:'btn quiet',type:'button',onclick:()=>location.reload()},'फेरि खोल्नुहोस्')));
   if (mode==='empty' && !isOwner) notes.push(h('div',{class:'note'}, bi('The organiser has not published the plan yet. Showing the starter plan.','आयोजकले अझै योजना प्रकाशित गरेका छैनन्।')));
   const views = {home:viewHome,menu:viewMenu,plan:viewPlan,team:viewTeam,items:viewItems,news:viewNews,admin:viewAdmin};
   const view = (views[route]||viewHome)(d);
@@ -1016,25 +1016,47 @@ window.addEventListener('hashchange',()=>{
 });
 
 /* ---------- boot ---------- */
-render();
-(async()=>{
-  if (typeof claude==='undefined'){ mode='offline'; render(); return; }
+const CACHE_KEY='bbq-state-cache-v1';
+let why = '';   // '' | 'nodb' | 'err'
+try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)||'null'); if (c && c.event){ state = migrate(c); } } catch(e){}
+function cacheState(raw){ try { localStorage.setItem(CACHE_KEY, JSON.stringify(raw)); } catch(e){} }
+function applySnap(snap){
+  if (snap.exists){
+    const raw = snap.data(); state = migrate(clone(raw)); mode='live'; why=''; cacheState(raw);
+    if (isOwner && !(raw.typeV >= 5) && !migrating){ migrating = true; const snapshot = clone(state); queue = queue.then(()=>ref.set(snapshot)).catch(()=>{ migrating=false; }); }
+  } else { state=null; mode='empty'; }
+  if (!document.getElementById('layer').firstChild) render();
+}
+let unsub = null, attempt = 0, gotLive = false;
+function connect(db){
+  ref = db.doc('bbq/state');
+  const fail = (e)=>{
+    if (gotLive) return;
+    why = 'err';
+    if (mode!=='live') mode = 'offline';
+    if (!document.getElementById('layer').firstChild) render();
+    if (attempt < 6){ attempt++; setTimeout(()=>connect(db), Math.min(30000, 2000*attempt*attempt)); }
+  };
+  try { if (unsub) unsub(); } catch(e){}
+  const timer = setTimeout(()=>fail(new Error('timeout')), 10000);
+  try {
+    unsub = ref.onSnapshot(snap=>{ clearTimeout(timer); gotLive = true; applySnap(snap); },
+      err=>{ clearTimeout(timer); fail(err); });
+  } catch(e){ clearTimeout(timer); fail(e); }
+}
+async function boot(){
+  if (typeof claude==='undefined'){ why='nodb'; mode='offline'; render(); return; }
   try { const user = await claude.use('user'); isOwner = user ? !!(await user.isOwner()) : false; } catch(e){ isOwner=false; }
   let db = null;
-  try { db = await claude.use('db'); } catch(e){ db = null; }
-  if (!db){ mode='offline'; render(); return; }
-  ref = db.doc('bbq/state');
-  let got = false;
-  const timer = setTimeout(()=>{ if(!got){ mode = state ? 'live' : 'offline'; render(); } }, 10000);
-  ref.onSnapshot(snap=>{
-    got = true; clearTimeout(timer);
-    if (snap.exists){
-      const raw = snap.data(); state = migrate(clone(raw)); mode='live';
-      if (isOwner && !(raw.typeV >= 5) && !migrating){ migrating = true; const snapshot = clone(state); queue = queue.then(()=>ref.set(snapshot)).catch(()=>{ migrating=false; }); }
-    } else { state=null; mode='empty'; }
-    if (!document.getElementById('layer').firstChild) render();
-  }, err=>{ clearTimeout(timer); mode = state ? 'live' : 'offline'; render(); });
-})();
+  for (let i=0;i<3 && !db;i++){
+    try { db = await claude.use('db'); } catch(e){ db = null; }
+    if (!db) await new Promise(r=>setTimeout(r,1500));
+  }
+  if (!db){ why='nodb'; mode='offline'; render(); return; }
+  connect(db);
+}
+render();
+boot();
 </script>
 </body>
 </html>
