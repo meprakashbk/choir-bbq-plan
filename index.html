@@ -1508,7 +1508,7 @@ function render(){
   app.append(top);
   if (mode==='loading') app.append(h('main',{}, h('div',{class:'note'},bi('Loading the latest plan…','पछिल्लो योजना लोड हुँदैछ…'))));
   const notes = [];
-  if (mode==='offline') notes.push(h('div',{class:'note err'}, bi('Showing a saved copy that may be out of date. The live plan could not be reached.', why==='nodb' ? 'लाइभ योजना खुल्न सकेन। Claude मा साइन इन गरेर पेज फेरि खोल्नुहोस्। हाललाई सुरक्षित प्रति देखाइँदैछ, यो पुरानो हुन सक्छ।' : 'लाइभ योजना पुग्न सकिएन, फेरि प्रयास गरिँदैछ। हाललाई सुरक्षित प्रति देखाइँदैछ, यो पुरानो हुन सक्छ।'), ' ', h('button',{class:'btn quiet',type:'button',onclick:()=>location.reload()},'फेरि खोल्नुहोस्')));
+  if (mode==='offline' && isOwner) notes.push(h('div',{class:'note err'}, bi('Showing a saved copy that may be out of date. The live plan could not be reached.', why==='nodb' ? 'लाइभ योजना खुल्न सकेन। Claude मा साइन इन गरेर पेज फेरि खोल्नुहोस्। हाललाई सुरक्षित प्रति देखाइँदैछ, यो पुरानो हुन सक्छ।' : 'लाइभ योजना पुग्न सकिएन, फेरि प्रयास गरिँदैछ। हाललाई सुरक्षित प्रति देखाइँदैछ, यो पुरानो हुन सक्छ।'), ' ', h('button',{class:'btn quiet',type:'button',onclick:()=>location.reload()},'फेरि खोल्नुहोस्')));
   if (mode==='empty' && !isOwner) notes.push(h('div',{class:'note'}, bi('The organiser has not published the plan yet. Showing the starter plan.','आयोजकले अझै योजना प्रकाशित गरेका छैनन्।')));
   const views = {home:viewHome,menu:viewMenu,plan:viewPlan,team:viewTeam,items:viewItems,news:viewNews,admin:viewAdmin};
   const view = (views[route]||viewHome)(d);
