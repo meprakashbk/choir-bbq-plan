@@ -339,6 +339,45 @@ nav.tabs a[aria-current=page]::after{content:"";display:block;width:5px;height:5
 .lb-close{margin:4px 18px 0}
 .grid-act{display:grid;gap:10px;grid-template-columns:1fr 1fr}
 @media(min-width:700px){.fac{grid-template-columns:repeat(4,1fr)}}
+
+/* join form */
+.jn{max-width:560px;margin:0 auto;padding:0 16px 24px}
+.jn-head{margin:-6px -16px 6px;padding:26px 16px 22px;background:var(--dusk);color:#fff;box-shadow:0 0 0 100vmax var(--dusk);clip-path:inset(0 -100vmax)}
+.jn-head h1{margin:0;font-family:var(--disp);font-weight:700;font-size:40px;line-height:1.15}
+.jn-head p{margin:8px 0 0;color:#E8D6C0}
+.jn section{padding:20px 0 4px}
+.jn h2{margin:0 0 4px;font-size:19px;font-weight:700;line-height:1.3}
+.jn .hint{margin:0 0 10px;color:var(--mute);font-size:15px}
+.jn input[type=text],.jn textarea{width:100%;border:1.5px solid var(--sand);border-radius:10px;padding:10px 12px;background:#fff;font-size:17px;min-height:48px}
+.jn-opts{display:grid;gap:8px}
+.jn-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--sand);background:#fff;border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer;font-weight:600;text-align:left;width:100%;line-height:1.35}
+.jn-opt[aria-pressed=true]{border-color:var(--lake);background:var(--lake-bg)}
+.jn-opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--mute);flex:none}
+.jn-opt.sq .dot{border-radius:6px}
+.jn-opt[aria-pressed=true] .dot{border-color:var(--lake);background:var(--lake);box-shadow:inset 0 0 0 4px var(--lake-bg)}
+.jn-guest{border:1.5px solid var(--sand);background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.jn-guest .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jn-guest .lbl{font-weight:700}
+.jn-step{display:flex;align-items:center;gap:10px}
+.jn-step button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--sand);background:#fff;font-size:24px;font-weight:700;cursor:pointer;line-height:1}
+.jn-step output{min-width:24px;text-align:center;font-weight:700;font-size:19px}
+.jn-guest input{margin-top:10px}
+.jn-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.jn-chip{border:1.5px solid var(--sand);background:#fff;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:600;cursor:pointer}
+.jn-chip[aria-pressed=true]{background:var(--coal);border-color:var(--coal);color:#fff}
+.jn-total{margin:14px 0 0;padding:12px 14px;background:var(--amber-bg);color:#5A3A00;border-radius:12px;font-weight:600}
+.jn .btn{width:100%;margin-top:10px}
+.jn .btn.wa{background:#1B7F4B}
+.jn-err{color:#A31F16;min-height:22px;font-size:15px}
+.jn-msg{white-space:pre-wrap;background:#fff;border:1.5px solid var(--sand);border-radius:12px;padding:12px 14px}
+.cta-join{display:block;margin:18px 16px 0;padding:16px 18px;border-radius:14px;background:var(--ember);color:#fff;text-decoration:none;font-weight:700;font-size:18px;text-align:center}
+.rs-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.rs-sum div{background:#fff;border-radius:12px;padding:10px;text-align:center;border:1.5px solid var(--sand);font-size:14px}
+.rs-sum b{display:block;font-family:var(--disp);font-size:30px;line-height:1.1}
+.rs-wrap{overflow-x:auto;margin-top:8px}
+.rs-wrap table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+.rs-wrap th,.rs-wrap td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--sand);vertical-align:top}
+.rs-wrap th{background:var(--dusk);color:#fff;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -409,6 +448,7 @@ const TABS = [
   {id:"team",ic:"team",en:"Team",ne:"टोली"},
   {id:"items",ic:"items",en:"Items",ne:"सामान"},
   {id:"news",ic:"news",en:"News",ne:"खबर"},
+  {id:"join",ic:"check",en:"Join",ne:"दर्ता",hidden:true},
   {id:"admin",ic:"admin",en:"Admin",ne:"एडमिन",owner:true,hidden:true}
 ];
 const ICONS = {
@@ -761,7 +801,7 @@ function viewHome(d){
     h('div',{class:'part'},
       partBtn('bring','bring','bag','ल्याउने सामान',st.free,st.bring.length,'वटा बाँकी',pct(st.bring.length-st.free,st.bring.length)),
       partBtn('shop','shop','cart','किनमेल सूची',st.shopDone,st.shop.length,'वटा किनियो',pct(st.shopDone,st.shop.length))));
-  wrap.append(hero, ticket, menuFeature(), gamesBlock(d), part);
+  wrap.append(hero, ticket, h('a',{class:'cta-join',href:'#join'},'आउनुहुन्छ? यहाँ दर्ता गर्नुहोस्'), menuFeature(), gamesBlock(d), part);
   if (d.updates.length){
     const u = d.updates[0];
     wrap.append(h('section',{class:'wrap news-sec'}, h('h2',{class:'sec-h'},bi('Latest news','पछिल्लो खबर')), h('p',{class:'news-d'},fmtTs(u.ts)), h('p',{class:'news-t'}, bi(u.en,u.ne))));
@@ -857,6 +897,145 @@ function viewNews(d){
   d.updates.forEach(u=>wrap.append(h('div',{class:'upd'}, h('time',{},fmtTs(u.ts)), h('div',{style:'flex:1;min-width:0'}, bi(u.en,u.ne)), editable()?penBtn(()=>editUpdate(u),'Edit update'):null)));
   return wrap;
 }
+
+/* ---------- join (RSVP) ---------- */
+const ORGANISER_WA = '';   // organiser's WhatsApp number with country code, digits only. Empty = the sender picks the chat.
+const JSTATUS = [['yes','अवश्य आउँछु, किन न आउने हो र','आउँछु'],['maybe','कसरी छोड्ने, मिलाउने कोसिस जारी छ','पक्का छैन'],['no','म आउन नसक्ने भए।','आउन सक्दिनँ']];
+const JGUESTS = [
+  {k:'partner', l:'जीवनसाथी', ph:'नाम', max:1},
+  {k:'kids', l:'छोराछोरी', ph:'नाम र उमेर (जस्तै: सिमोन ७, रूथ ३)', max:8},
+  {k:'parents', l:'बुबा/आमा', ph:'नाम', max:4}
+];
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxf0aB9DmJlmLt1Wcnt4SNT1x3PHt_umWLmwMcOyveFKquXTVov0ucyc1nH7Y2F-TdZPA/exec';
+const JFOOD = ['बङ्गुर नखाने','गाईको मासु नखाने','कुखुरा नखाने','पिरो नखाने','शाकाहारी'];
+const J = {name:'', status:'', g:{partner:{n:0,t:''},kids:{n:0,t:''},parents:{n:0,t:''}}, chips:new Set(), food:'', bring:new Set(), bringOther:'', note:'', sent:false};
+const jHeads = () => J.status!=='yes' ? 0 : 1 + Object.values(J.g).reduce((a,x)=>a+x.n,0);
+function jSummary(d){
+  const st = JSTATUS.find(x=>x[0]===J.status);
+  const L = ['क्वायर बार्बिक्यु दर्ता','नाम: '+J.name.trim(),'स्थिति: '+(st?st[2]:'')];
+  if (J.status==='yes'){
+    JGUESTS.forEach(g=>{ const x=J.g[g.k]; if (x.n>0) L.push(g.l+': '+nd(x.n)+(x.t.trim()?' ('+x.t.trim()+')':'')); });
+    L.push('कुल जना: '+nd(jHeads()));
+  }
+  if (J.status==='yes'){
+    const food=[...J.chips]; if (J.food.trim()) food.push(J.food.trim());
+    L.push('नखाने खाना: '+(food.join(', ')||'कुनै छैन'));
+    const items = d.items.filter(i=>J.bring.has(i.id)).map(i=>i.ne||i.en); if (J.bringOther.trim()) items.push(J.bringOther.trim());
+    if (items.length) L.push('ल्याउन सक्ने: '+items.join(', '));
+    if (J.note.trim()) L.push('सन्देश: '+J.note.trim().replace(/\n+/g,' '));
+  }
+  return L.join('\n');
+}
+function jPayload(d){
+  const st = JSTATUS.find(x=>x[0]===J.status), yes = J.status==='yes';
+  const g = k => { const x=J.g[k]; return yes && x.n>0 ? x.n+(x.t.trim()?' ('+x.t.trim()+')':'') : ''; };
+  const food=[...J.chips]; if (J.food.trim()) food.push(J.food.trim());
+  const items = d.items.filter(i=>J.bring.has(i.id)).map(i=>i.ne||i.en); if (J.bringOther.trim()) items.push(J.bringOther.trim());
+  return {name:J.name.trim(), status:st?st[2]:'', partner:g('partner'), kids:g('kids'), parents:g('parents'), total:yes?String(jHeads()):'', food:yes?(food.join(', ')||'कुनै छैन'):'', bring:yes?items.join(', '):'', note:yes?J.note.trim():'', website:''};
+}
+function copyPlain(txt, btn, label){
+  const ok = ()=>{ btn.textContent='कपी भयो'; setTimeout(()=>btn.textContent=label,2500); };
+  const fb = ()=>{ const t=h('textarea',{style:'position:fixed;opacity:0'}); t.value=txt; document.body.append(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ btn.textContent='कपी हुन सकेन'; } t.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+}
+function viewJoin(d){
+  const wrap = h('div',{class:'jn'});
+  wrap.append(h('div',{class:'jn-head'}, h('h1',{},'हामीसँग आउनुहुन्छ?'), h('p',{}, (d.event.titleNe||d.event.titleEn)+' · '+(d.event.dateNe||d.event.dateEn))));
+  if (J.sent==='posted'){
+    wrap.append(h('section',{}, h('div',{class:'note'},'धन्यवाद! तपाईंको विवरण पठाइयो।'),
+      h('h2',{},'तपाईंको विवरण'), h('div',{class:'jn-msg'},jSummary(d)),
+      h('button',{type:'button',class:'btn quiet',onclick:()=>{ Object.assign(J,{name:'',status:'',chips:new Set(),food:'',bring:new Set(),bringOther:'',note:'',sent:false,g:{partner:{n:0,t:''},kids:{n:0,t:''},parents:{n:0,t:''}}}); render(); window.scrollTo(0,0); }},'अर्को व्यक्तिको विवरण भर्नुहोस्')));
+    return wrap;
+  }
+  if (J.sent){
+    const msg = jSummary(d);
+    const num = ORGANISER_WA.replace(/\D/g,'');
+    const wa = h('a',{class:'btn wa',href:'https://wa.me/'+num+'?text='+encodeURIComponent(msg),target:'_blank',rel:'noopener noreferrer'},'WhatsApp बाट पठाउनुहोस्');
+    const cp = h('button',{type:'button',class:'btn quiet',onclick:e=>copyPlain(msg,e.currentTarget,'सन्देश कपी गर्नुहोस्')},'सन्देश कपी गर्नुहोस्');
+    const back = h('button',{type:'button',class:'btn quiet',onclick:()=>{ J.sent=false; render(); }},'विवरण सच्याउनुहोस्');
+    wrap.append(h('section',{},
+      h('div',{class:'note err'},'सिधै पठाउन सकिएन। अन्तिम चरण: तलको बटनबाट WhatsApp मा पठाउनुहोस्। पठाएपछि मात्र आयोजकलाई पुग्छ।'),
+      h('h2',{},'तपाईंको विवरण'), h('div',{class:'jn-msg'},msg), wa, cp, back));
+    return wrap;
+  }
+  wrap.append(h('section',{}, h('h2',{},'पूरा नाम'),
+    h('input',{type:'text',autocomplete:'name',value:J.name,placeholder:'पूरा नाम',oninput:e=>{J.name=e.target.value;}})));
+  wrap.append(h('section',{}, h('h2',{},'आउनु हुन्छ?'),
+    h('div',{class:'jn-opts',role:'group','aria-label':'उपस्थिति'}, JSTATUS.map(([k,l])=>
+      h('button',{type:'button',class:'jn-opt','aria-pressed':J.status===k?'true':'false',onclick:()=>{J.status=k;render();}}, h('span',{class:'dot'}), l)))));
+  if (J.status==='yes'){
+    wrap.append(h('section',{}, h('h2',{},'तपाईंको परिवार पनि लिएर आउने प्रयास गर्नुहोस्।'),
+      h('p',{class:'hint'},'आउने मात्र जोड्नुहोस्। तपाईंले आफ्नो गन्ती गर्नु पर्दैन।'),
+      JGUESTS.map(g=>{ const x=J.g[g.k];
+        return h('div',{class:'jn-guest'},
+          h('div',{class:'row'}, h('span',{class:'lbl'},g.l),
+            h('div',{class:'jn-step'},
+              h('button',{type:'button','aria-label':g.l+' घटाउनुहोस्',onclick:()=>{ if(x.n>0){x.n--; render();} }},'−'),
+              h('output',{},nd(x.n)),
+              h('button',{type:'button','aria-label':g.l+' थप्नुहोस्',onclick:()=>{ if(x.n<g.max){x.n++; render();} }},'+'))),
+          x.n>0 ? h('input',{type:'text',value:x.t,placeholder:g.ph,'aria-label':g.l+' को नाम',oninput:e=>{x.t=e.target.value;}}) : null);
+      }),
+      h('div',{class:'jn-total'},'तपाईं सहित कुल: '+nd(jHeads())+' जना')));
+  }
+  if (J.status==='yes'){
+    wrap.append(h('section',{}, h('h2',{},'तपाईंले खाना नहुने केही छ भने जानकारी गराउनुहोस्, हामीलाई योजना बनाउन सजिलो हुन्छ।'),
+      h('p',{class:'hint'},'तपाईं र तपाईंसँग आउनेहरूको। केही छैन भने खाली छोड्नुहोस्।'),
+      h('div',{class:'jn-chips',role:'group'}, JFOOD.map(c=>h('button',{type:'button',class:'jn-chip','aria-pressed':J.chips.has(c)?'true':'false',onclick:()=>{ J.chips.has(c)?J.chips.delete(c):J.chips.add(c); render(); }},c))),
+      h('textarea',{rows:3,placeholder:'अरु केहि भए लेख्नुहोस',oninput:e=>{J.food=e.target.value;}}, J.food)));
+  }
+  if (J.status==='yes'){
+    const bring = d.items.filter(i=>i.type==='bring');
+    wrap.append(h('section',{}, h('h2',{},'केही ल्याउन सक्नुहुन्छ?'),
+      h('p',{class:'hint'},'सक्ने सामान छान्नुहोस्। एकभन्दा बढी छान्न मिल्छ।'),
+      h('div',{class:'jn-opts'}, bring.map(i=>h('button',{type:'button',class:'jn-opt sq','aria-pressed':J.bring.has(i.id)?'true':'false',onclick:()=>{ J.bring.has(i.id)?J.bring.delete(i.id):J.bring.add(i.id); render(); }}, h('span',{class:'dot'}), (i.ne||i.en)))),
+      h('div',{style:'height:8px'}),
+      h('input',{type:'text',value:J.bringOther,placeholder:'ल्याउन सक्ने अन्य सामानको नाम',oninput:e=>{J.bringOther=e.target.value;}})));
+  }
+  if (J.status==='yes'){
+    wrap.append(h('section',{}, h('h2',{},'हामीलाई केही भन्न चाहनुहुन्छ?'),
+      h('textarea',{rows:3,placeholder:'तपाईंको सन्देश वा सुझाव',oninput:e=>{J.note=e.target.value;}}, J.note)));
+  }
+  if (J.status){
+    const err = h('div',{class:'jn-err',role:'alert'});
+    wrap.append(h('section',{}, err, h('button',{type:'button',class:'btn',onclick:async e=>{
+      if (!J.name.trim()){ err.textContent='पहिले आफ्नो पूरा नाम लेख्नुहोस्।'; return; }
+      if (!J.status){ err.textContent='आउनुहुन्छ कि हुन्न, छान्नुहोस्।'; return; }
+      const btn=e.currentTarget; btn.disabled=true; btn.textContent='पठाउँदैछ…';
+      try { await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(jPayload(d))}); J.sent='posted'; }
+      catch(x){ J.sent='fallback'; }
+      render(); window.scrollTo(0,0);
+    }},'पठाउनुहोस्')));
+  }
+  return wrap;
+}
+
+/* owner: paste the WhatsApp messages, get one table */
+const RCOLS = ['नाम','स्थिति','जीवनसाथी','छोराछोरी','बुबा/आमा','कुल जना','नखाने खाना','ल्याउन सक्ने','सन्देश'];
+const RKEYS = ['नाम','स्थिति','जीवनसाथी','छोराछोरी','बुबा/आमा','कुल जना','नखाने खाना','ल्याउन सक्ने','सन्देश'];
+function parseResponses(txt){
+  const blocks = txt.split(/(?=क्वायर बार्बिक्यु दर्ता)/).filter(b=>/नाम\s*:/.test(b));
+  return blocks.map(b=>{ const o={}; b.split(/\r?\n/).forEach(line=>{ const m=line.match(/^\s*(?:\[[^\]]*\]\s*)?([^:]{1,20}):\s*(.*)$/); if(m && RKEYS.includes(m[1].trim())) o[m[1].trim()]=m[2].trim(); }); return o; });
+}
+let respTxt = ''; try { respTxt = localStorage.getItem('bbq-resp-paste') || ''; } catch(e){}
+function viewResponses(){
+  const wrap = h('main',{}, h('div',{class:'block'}, h('h2',{},'आएका विवरण'),
+    h('p',{class:'mute',style:'margin:0 0 8px'},'WhatsApp मा आएका सन्देशहरू यहाँ टिप्नुहोस्। एकैचोटि धेरै टिप्न मिल्छ। तल तालिका बन्छ।')));
+  const ta = h('textarea',{rows:6,style:'width:100%;border:1.5px solid var(--sand);border-radius:10px;padding:10px 12px;font-size:16px',placeholder:'यहाँ टिप्नुहोस्…'}); ta.value = respTxt;
+  const out = h('div',{});
+  const paint = ()=>{
+    out.replaceChildren();
+    const rows = parseResponses(ta.value);
+    if (!rows.length){ out.append(h('p',{class:'mute'},'अहिलेसम्म कुनै विवरण भेटिएन।')); return; }
+    const cnt = k=>rows.filter(r=>r['स्थिति']===k).length;
+    const heads = rows.filter(r=>r['स्थिति']!=='आउन सक्दिनँ').reduce((a,r)=>a+(parseInt(String(r['कुल जना']||'0').replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)),10)||1),0);
+    out.append(h('div',{class:'rs-sum'}, h('div',{},h('b',{},nd(cnt('आउँछु'))),'आउने'), h('div',{},h('b',{},nd(cnt('पक्का छैन'))),'पक्का छैन'), h('div',{},h('b',{},nd(heads)),'कुल जना')));
+    out.append(h('div',{class:'rs-wrap'}, h('table',{}, h('thead',{},h('tr',{},RCOLS.map(c=>h('th',{},c)))), h('tbody',{},rows.map(r=>h('tr',{},RKEYS.map(k=>h('td',{},r[k]||''))))))));
+    const tsv=[RCOLS,...rows.map(r=>RKEYS.map(k=>(r[k]||'').replace(/[\t\r\n]+/g,' ')))].map(r=>r.join('\t')).join('\n');
+    out.append(h('button',{type:'button',class:'btn',style:'margin-top:12px',onclick:e=>copyPlain(tsv,e.currentTarget,'Google Sheet का लागि कपी गर्नुहोस्')},'Google Sheet का लागि कपी गर्नुहोस्'));
+  };
+  ta.addEventListener('input',()=>{ respTxt=ta.value; try{ localStorage.setItem('bbq-resp-paste',respTxt); }catch(e){} paint(); });
+  paint(); wrap.append(ta,out); return wrap;
+}
 function viewAdmin(d){
   const wrap = h('main',{}, pageHead('Admin','एडमिन'));
   if (!isOwner){ wrap.append(h('div',{class:'empty'}, bi('Only the organiser can open this page.','यो पृष्ठ आयोजकले मात्र खोल्न सक्छन्।'))); return wrap; }
@@ -866,10 +1045,10 @@ function viewAdmin(d){
     return wrap;
   }
   if (mode!=='live'){ wrap.append(h('div',{class:'note err'},'Live data is not reachable, so editing is off. Check your connection and reopen the page.')); return wrap; }
-  const secs = [['overview','Overview'],['items','Items'],['plan','Plan'],['games','Games'],['team','Team'],['news','News']];
+  const secs = [['overview','Overview'],['items','Items'],['plan','Plan'],['games','Games'],['team','Team'],['news','News'],['rsvp','दर्ता']];
   wrap.append(h('div',{class:'chips',role:'group','aria-label':'Admin sections'}, secs.map(([k,l])=>h('button',{class:'chip','aria-pressed':adminSec===k?'true':'false',onclick:()=>{adminSec=k;render();}},l))));
   if (adminSec!=='overview'){
-    const inner = {items:viewItems,plan:viewPlan,games:viewGames,team:viewTeam,news:viewNews}[adminSec](d);
+    const inner = {items:viewItems,plan:viewPlan,games:viewGames,team:viewTeam,news:viewNews,rsvp:viewResponses}[adminSec](d);
     inner.querySelectorAll('.pagehead').forEach(n=>n.remove());
     inner.querySelectorAll('.sticky-seg').forEach(n=>n.style.top='0');
     wrap.append(...inner.childNodes); return wrap;
@@ -911,7 +1090,7 @@ function render(){
   const notes = [];
   if (mode==='offline' && isOwner) notes.push(h('div',{class:'note err'}, bi('Showing a saved copy that may be out of date. The live plan could not be reached.', why==='nodb' ? 'लाइभ योजना खुल्न सकेन। Claude मा साइन इन गरेर पेज फेरि खोल्नुहोस्। हाललाई सुरक्षित प्रति देखाइँदैछ, यो पुरानो हुन सक्छ।' : 'लाइभ योजना पुग्न सकिएन, फेरि प्रयास गरिँदैछ। हाललाई सुरक्षित प्रति देखाइँदैछ, यो पुरानो हुन सक्छ।'), ' ', h('button',{class:'btn quiet',type:'button',onclick:()=>location.reload()},'फेरि खोल्नुहोस्')));
   if (mode==='empty' && !isOwner) notes.push(h('div',{class:'note'}, bi('The organiser has not published the plan yet. Showing the starter plan.','आयोजकले अझै योजना प्रकाशित गरेका छैनन्।')));
-  const views = {home:viewHome,menu:viewMenu,plan:viewPlan,team:viewTeam,items:viewItems,news:viewNews,admin:viewAdmin};
+  const views = {join:viewJoin,home:viewHome,menu:viewMenu,plan:viewPlan,team:viewTeam,items:viewItems,news:viewNews,admin:viewAdmin};
   const view = (views[route]||viewHome)(d);
   if (notes.length){ const m = view.matches('main') ? view : view.querySelector('main'); if (m) m.prepend(...notes); }
   app.append(view);
@@ -932,7 +1111,8 @@ function cacheState(raw){ try { localStorage.setItem(CACHE_KEY, JSON.stringify(r
 function applySnap(snap){
   if (snap.exists){
     const raw = snap.data(); state = migrate(clone(raw)); mode='live'; why=''; cacheState(raw);
-    if (isOwner && !(raw.typeV >= 5) && !migrating){ migrating = true; const snapshot = clone(state); queue = queue.then(()=>ref.set(snapshot)).catch(()=>{ migrating=false; }); }
+    if (isOwner && (raw.rev||0) < (DEFAULT_STATE.rev||0) && !migrating){ migrating = true; const gh = clone(DEFAULT_STATE); state = migrate(clone(gh)); queue = queue.then(()=>ref.set(gh)).then(()=>toast('GitHub को पछिल्लो योजना लोड भयो')).catch(()=>{ migrating=false; }); }
+    else if (isOwner && !(raw.typeV >= 5) && !migrating){ migrating = true; const snapshot = clone(state); queue = queue.then(()=>ref.set(snapshot)).catch(()=>{ migrating=false; }); }
   } else { state=null; mode='empty'; }
   if (!document.getElementById('layer').firstChild) render();
 }
@@ -952,6 +1132,7 @@ function connect(db){
     unsub = ref.onSnapshot(snap=>{ clearTimeout(timer); gotLive = true; applySnap(snap); },
       err=>{ clearTimeout(timer); fail(err); });
   } catch(e){ clearTimeout(timer); fail(e); }
+  try { Promise.resolve(ref.get()).then(snap=>{ if (snap){ clearTimeout(timer); gotLive=true; applySnap(snap); render(); } }).catch(()=>{}); } catch(e){}
 }
 async function boot(){
   if (typeof claude==='undefined'){ why='nodb'; mode='offline'; render(); return; }
