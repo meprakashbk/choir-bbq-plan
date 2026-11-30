@@ -1542,8 +1542,7 @@ function viewJoin(d){
   wrap.append(h('div',{class:'jn-head'}, h('h1',{},'हामीसँग आउनुहुन्छ?'), h('p',{}, (d.event.titleNe||d.event.titleEn)+' · '+(d.event.dateNe||d.event.dateEn))));
   if (J.sent==='posted'){
     wrap.append(h('section',{}, h('div',{class:'note'},'धन्यवाद! तपाईंको विवरण पठाइयो।'),
-      h('h2',{},'तपाईंको विवरण'), h('div',{class:'jn-msg'},jSummary(d)),
-      h('button',{type:'button',class:'btn quiet',onclick:()=>{ Object.assign(J,{name:'',status:'',chips:new Set(),food:'',bring:new Set(),bringOther:'',note:'',sent:false,g:{partner:{n:0,t:''},kids:{n:0,t:''},parents:{n:0,t:''}}}); render(); window.scrollTo(0,0); }},'अर्को व्यक्तिको विवरण भर्नुहोस्')));
+      h('h2',{},'तपाईंको विवरण'), h('div',{class:'jn-msg'},jSummary(d))));
     return wrap;
   }
   if (J.sent){
