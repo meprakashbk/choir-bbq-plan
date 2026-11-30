@@ -1,0 +1,91 @@
+const DEFAULT_STATE = {
+  rev: 1, typeV: 5,
+  event: {
+    titleEn: "Choir BBQ Night", titleNe: "गायक मण्डली बार्बेक्यु साँझ",
+    dateEn: "A Friday in December — date to be confirmed", dateNe: "डिसेम्बरको एक शुक्रबार — मिति पक्का हुन बाँकी",
+    timeEn: "Spot team 4 pm · 2nd batch after 6 pm · 3rd after 7 pm", timeNe: "ठाउँ ओगट्ने टोली ४ बजे · दोस्रो समूह ६ बजेपछि · तेस्रो ७ बजेपछि",
+    venueEn: "Al Wathba Lake, Abu Dhabi", venueNe: "अल वथबा ताल, अबु धाबी",
+    mapUrl: "https://maps.app.goo.gl/PzPuq6K73VSUdez98", coords: "",
+    feeEn: "Per head, confirmed after shopping.", feeNe: "प्रति व्यक्ति, किनमेलपछि पक्का हुन्छ।",
+    whoEn: "All active choir members and their partners. Children welcome.", whoNe: "सबै सक्रिय गायक सदस्य र उनीहरूका जीवनसाथी। बालबालिकालाई स्वागत छ।",
+    practiceEn: "Friday choir practice moves to Tuesday or Thursday.", practiceNe: "शुक्रबारको गायन अभ्यास मङ्गलबार वा बिहीबार सारिनेछ।"
+  },
+  facilities: [
+    {en:"Barbecue grills", ne:"बार्बेक्यु ग्रिल"},
+    {en:"Picnic tables", ne:"पिकनिक टेबल"},
+    {en:"Public toilet", ne:"सार्वजनिक शौचालय"},
+    {en:"Free parking", ne:"निःशुल्क पार्किङ"}
+  ],
+  menu: [
+    {en:"Chicken", ne:"कुखुरा"},{en:"Pork", ne:"बङ्गुर"},{en:"Beef", ne:"गाईको मासु"},{en:"Sausage", ne:"ससेज"},
+    {en:"Corn", ne:"मकै"},{en:"Lettuce", ne:"सलाद अनि झारपात"},{en:"Lemon", ne:"कागती"},{en:"Achaar", ne:"अचार"},
+    {en:"Hot sauce", ne:"पिरो सस"},{en:"BBQ sauce", ne:"बार्बेक्यु सस"},{en:"Tea & coffee", ne:"चिया र कफी"},{en:"Hot soup", ne:"तातो सुप"}
+  ],
+  timeline: [
+    {id:"t1", phase:"prep", when:"This week", whenNe:"यो हप्ता", en:"Confirm the date by poll; collect headcount and who can bring lights, speakers, chairs, flasks\nMove Friday choir practice to Tuesday or Thursday\nDecide the games and share the details", ne:"पोलबाट मिति पक्का गर्ने; सहभागी संख्या र बत्ती, स्पिकर, कुर्सी, फ्लास्क ल्याउन सक्ने मान्छे सङ्कलन\nशुक्रबारको गायन अभ्यास मङ्गलबार वा बिहीबार सार्ने\nखेल तय गरेर विवरण जानकारी गराउने", who:"Prakash", done:false},
+    {id:"t3", phase:"prep", when:"1 week before", whenNe:"१ हप्ता अघि", en:"Close sign-ups, finalise shopping list, assign open items", ne:"नाम दर्ता बन्द, किनमेल सूची अन्तिम, बाँकी सामानको जिम्मेवारी तोक्ने", who:"Prakash", done:false},
+    {id:"t4", phase:"prep", when:"2 days before", whenNe:"२ दिन अघि", en:"Shopping; calculate per-head fee", ne:"किनमेल; प्रति व्यक्ति शुल्क हिसाब", who:"Raj Pun Dai, Prajwal/Prakash", done:false},
+    {id:"t5", phase:"prep", when:"Day before", whenNe:"अघिल्लो दिन", en:"Marinate the meat; pack all items; confirm vehicles", ne:"मासुमा मसला लगाउने; सामान प्याक; सवारी पक्का", who:"Raj Pun Dai, Prakash", done:false},
+    {id:"t6", phase:"day", hour:16, when:"4:00 pm", whenNe:"दिउँसो ४:००", en:"Spot team arrives, claims grills and tables, lights the coal, sets up lights", ne:"ठाउँ ओगट्ने टोली पुग्ने, ग्रिल र टेबल लिने, कोइला बाल्ने, बत्ती राख्ने", who:"Prakash or Prajwal, Prithvi + others", done:false},
+    {id:"t7", phase:"day", hour:18, when:"After 6:00 pm", whenNe:"साँझ ६:०० पछि", en:"2nd batch departs from Shabiya Mission Center (church van)", ne:"दोस्रो समूह शाबिया मिसन सेन्टरबाट प्रस्थान (चर्च भ्यान)", who:"Church van", done:false},
+    {id:"t8", phase:"day", hour:19, when:"After 7:00 pm", whenNe:"साँझ ७:०० पछि", en:"Amen Bhai departs for the lake", ne:"अमेन भाइ तालतिर प्रस्थान", who:"Amen Bhai", done:false},
+    {id:"t9", phase:"day", when:"Evening", whenNe:"साँझ", en:"Grilling, dinner, fellowship", ne:"ग्रिल, खाना, सङ्गति", who:"Head chefs", done:false},
+    {id:"tg1", phase:"day", when:"Evening", whenNe:"साँझ", en:"Games and fun for everyone (details to be announced)", ne:"सबैका लागि खेलकुद र रमाइलो (विवरण पछि)", who:"", done:false},
+    {id:"t10", phase:"day", when:"End of night", whenNe:"राति अन्त्यमा", en:"Clean up, take all trash, wrap up expenses", ne:"सरसफाइ, सबै फोहोर लैजाने, खर्चको हिसाब", who:"Cleanup lead, treasurer", done:false}
+  ],
+  roles: [
+    {id:"r1", en:"Event coordinator", ne:"कार्यक्रम संयोजक", person:"Prakash BK", note:""},
+    {id:"r2", en:"Head chefs", ne:"मुख्य कुक", person:"Prithvi, Raj Dai", note:""},
+    {id:"r3", en:"Marinating", ne:"मासुमा मसला लगाउने", person:"Raj Pun Dai", note:""},
+    {id:"r4", en:"Shopping", ne:"किनमेल", person:"Raj Pun Dai, Prajwal/Prakash", note:""},
+    {id:"r5", en:"Spot reservation (4 pm)", ne:"ठाउँ रिजर्भ (४ बजे)", person:"Prakash or Prajwal, with Prithvi + others (to be confirmed)", note:"Claim grills and tables near each other"},
+    {id:"r6", en:"Transport: cars", ne:"यातायात: कार", person:"Prakash, Prajwal (+1 more car)", note:"3 cars in total"},
+    {id:"r7", en:"Transport: church van", ne:"यातायात: चर्च भ्यान", person:"", note:"2nd batch, after 6 pm from Shabiya Mission Center"},
+    {id:"r8", en:"Transport: Amen Bhai", ne:"यातायात: अमेन भाइ", person:"Amen Bhai", note:"Departs after 7 pm"},
+    {id:"r9", en:"Treasurer (per-head fee)", ne:"कोषाध्यक्ष (प्रति व्यक्ति शुल्क)", person:"", note:""},
+    {id:"r10", en:"Drinks and soup station", ne:"पेय र सुप स्टेसन", person:"", note:""},
+    {id:"r11", en:"Cleanup lead", ne:"सरसफाइ प्रमुख", person:"", note:""},
+    {id:"r12", en:"Lights, speakers, chairs, flasks", ne:"बत्ती, स्पिकर, कुर्सी, फ्लास्क", person:"", note:"Volunteers from the sign-up poll"}
+  ],
+  items: [
+    {id:"i1", type:"bring", cat:"equip", en:"BBQ stove (backup)", ne:"बार्बेक्यु स्टोभ (ब्याकअप)", qty:"1", owner:"", status:"todo", note:"The site has grills"},
+    {id:"i2", type:"shop", cat:"equip", en:"Coal", ne:"कोइला", qty:"", owner:"", status:"todo", note:"Amount after headcount"},
+    {id:"i3", type:"shop", cat:"equip", en:"Fire starter and lighters", ne:"आगो सल्काउने सामग्री र लाइटर", qty:"", owner:"", status:"todo", note:""},
+    {id:"i4", type:"shop", cat:"equip", en:"Tongs, skewers, foil", ne:"चिम्टा, सिक, फोइल", qty:"", owner:"", status:"todo", note:""},
+    {id:"i5", type:"shop", cat:"equip", en:"Grill brush, oil and brush", ne:"ग्रिल ब्रस, तेल र ब्रस", qty:"", owner:"", status:"todo", note:""},
+    {id:"i6", type:"bring", cat:"equip", en:"Heat-proof gloves", ne:"ताप-रोधी पञ्जा", qty:"2", owner:"", status:"todo", note:""},
+    {id:"i7", type:"bring", cat:"equip", en:"Knives and cutting boards (raw and cooked kept separate)", ne:"चक्कु र काट्ने पाटा (काँचो र पाकेको छुट्टाछुट्टै)", qty:"2 sets", owner:"", status:"todo", note:""},
+    {id:"i8", type:"bring", cat:"equip", en:"Cooler boxes", ne:"कुलर बक्स", qty:"", owner:"", status:"todo", note:"Keeps raw meat cold"},
+    {id:"i9", type:"shop", cat:"meat", en:"Chicken", ne:"कुखुराको मासु", qty:"", owner:"Raj Pun Dai", status:"todo", note:"Marinate: Raj Pun Dai · Buy: shopping team"},
+    {id:"i10", type:"shop", cat:"meat", en:"Pork", ne:"बङ्गुरको मासु", qty:"", owner:"Raj Pun Dai", status:"todo", note:"Cook on a separate grill area"},
+    {id:"i11", type:"shop", cat:"meat", en:"Beef", ne:"गाईको मासु", qty:"", owner:"Raj Pun Dai", status:"todo", note:""},
+    {id:"i12", type:"shop", cat:"meat", en:"Sausage", ne:"ससेज", qty:"", owner:"", status:"todo", note:""},
+    {id:"i13", type:"shop", cat:"food", en:"Corn", ne:"मकै", qty:"", owner:"", status:"todo", note:""},
+    {id:"i14", type:"shop", cat:"food", en:"Lettuce", ne:"सलाद पात", qty:"", owner:"", status:"todo", note:""},
+    {id:"i15", type:"shop", cat:"food", en:"Lemon", ne:"कागती", qty:"", owner:"", status:"todo", note:""},
+    {id:"i16", type:"shop", cat:"food", en:"Achaar", ne:"अचार", qty:"", owner:"", status:"todo", note:""},
+    {id:"i17", type:"shop", cat:"food", en:"Hot sauce", ne:"पिरो सस", qty:"", owner:"", status:"todo", note:""},
+    {id:"i18", type:"shop", cat:"food", en:"BBQ sauce", ne:"बार्बेक्यु सस", qty:"", owner:"", status:"todo", note:""},
+    {id:"i19", type:"shop", cat:"food", en:"Rice or buns (suggested)", ne:"भात वा बन (सुझाव)", qty:"", owner:"", status:"todo", note:"Not in the original brief — decide yes or no"},
+    {id:"i20", type:"shop", cat:"drinks", en:"Tea and coffee supplies", ne:"चिया र कफी सामग्री", qty:"", owner:"", status:"todo", note:"Sugar, milk, tea, coffee"},
+    {id:"i21", type:"shop", cat:"drinks", en:"Hot soup", ne:"तातो सुप", qty:"", owner:"", status:"todo", note:""},
+    {id:"i22", type:"bring", cat:"drinks", en:"Kettle", ne:"केतली", qty:"1", owner:"", status:"todo", note:""},
+    {id:"i23", type:"bring", cat:"drinks", en:"Thermos and flasks", ne:"थर्मस र फ्लास्क", qty:"", owner:"", status:"todo", note:"Volunteers"},
+    {id:"i24", type:"shop", cat:"drinks", en:"Drinking water", ne:"खाने पानी", qty:"", owner:"", status:"todo", note:""},
+    {id:"i25", type:"shop", cat:"serving", en:"Disposable plates, cups and spoons", ne:"डिस्पोजेबल प्लेट, कप र चम्मच", qty:"", owner:"", status:"todo", note:""},
+    {id:"i26", type:"shop", cat:"serving", en:"Tissues and wet wipes", ne:"टिस्यु र वेट वाइप्स", qty:"", owner:"", status:"todo", note:""},
+    {id:"i27", type:"shop", cat:"serving", en:"Trash bags", ne:"फोहोर फाल्ने झोला", qty:"", owner:"", status:"todo", note:""},
+    {id:"i28", type:"bring", cat:"comfort", en:"Mats", ne:"चटाई", qty:"", owner:"", status:"todo", note:"For kids and extra seating"},
+    {id:"i29", type:"bring", cat:"comfort", en:"Lights and power bank", ne:"बत्ती र पावर ब्याङ्क", qty:"", owner:"", status:"todo", note:"Volunteers"},
+    {id:"i30", type:"bring", cat:"comfort", en:"Bluetooth speakers", ne:"ब्लुटुथ स्पिकर", qty:"", owner:"", status:"todo", note:"Volunteers"},
+    {id:"i31", type:"bring", cat:"comfort", en:"Chairs", ne:"कुर्सी", qty:"", owner:"", status:"todo", note:"Volunteers"},
+    {id:"i32", type:"bring", cat:"comfort", en:"First-aid kit", ne:"प्राथमिक उपचार बक्स", qty:"1", owner:"", status:"todo", note:""},
+    {id:"i33", type:"shop", cat:"drinks", en:"Ice", ne:"बरफ", qty:"", owner:"", status:"todo", note:"For the cooler boxes"},
+    {id:"i34", type:"bring", cat:"comfort", en:"Tent or canopy (shade)", ne:"टेन्ट वा छाया (क्यानोपी)", qty:"", owner:"", status:"todo", note:"Volunteers"},
+    {id:"i35", type:"bring", cat:"games", en:"Games equipment", ne:"खेलका सामान", qty:"", owner:"", status:"todo", note:"Depends on which games we pick. Details later."}
+  ],
+  games: [],
+  updates: [
+    {id:"u1", ts:"2026-11-23T15:30:00+04:00", en:"Plan created. Venue: Al Wathba Lake. Date will be decided by poll.", ne:"योजना तयार भयो। स्थान: अल वथबा ताल। मिति पोलबाट निर्णय हुनेछ।"}
+  ]
+};
