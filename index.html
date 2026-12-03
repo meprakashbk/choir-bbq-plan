@@ -1402,7 +1402,7 @@ function viewHome(d){
     mapHref?h('a',{class:'btn va-map',href:mapHref,target:'_blank',rel:'noopener noreferrer'}, icon('pin'), 'नक्सामा हेर्नुहोस्'):null,
     h('p',{}, bi(x.en,x.ne)),
     (x.links||[]).length?h('div',{class:'va-bus'}, h('b',{},'बस न. १०२ को स्टप'), (x.links||[]).map(l=>h('a',{class:'btn va-busbtn',href:safeUrl(l.url),target:'_blank',rel:'noopener noreferrer'}, icon('pin'), l.ne))):null));
-  wrap.append(hero, alerts.length?h('section',{class:'wrap venue-alert'}, alerts):null, ticket, h('a',{class:'cta-join',href:'#join'},'आउनुहुन्छ? यहाँ दर्ता गर्नुहोस्'), menuFeature(), gamesBlock(d), part);
+  wrap.append(hero, alerts.length?h('section',{class:'wrap venue-alert'}, alerts):null, ticket, menuFeature(), gamesBlock(d), part);
   if (d.updates.some(x=>!x.highlight)){
     const u = d.updates.find(x=>!x.highlight);
     wrap.append(h('section',{class:'wrap news-sec'}, h('h2',{class:'sec-h'},bi('Latest news','पछिल्लो खबर')), h('p',{class:'news-d'},fmtTs(u.ts)), h('p',{class:'news-t'}, bi(u.en,u.ne))));
