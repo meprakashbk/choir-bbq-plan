@@ -24,10 +24,6 @@ const DEFAULT_STATE = {
    "ne": "बार्बिक्यु ग्रिल"
   },
   {
-   "en": "Picnic tables",
-   "ne": "पिकनिक टेबल"
-  },
-  {
    "en": "Public toilet",
    "ne": "सार्वजनिक शौचालय"
   },
@@ -382,7 +378,7 @@ const DEFAULT_STATE = {
    "ne": "तातो सुप"
   }
  ],
- "rev": 95,
+ "rev": 96,
  "roles": [
   {
    "en": "Event coordinator",
