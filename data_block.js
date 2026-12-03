@@ -1,20 +1,20 @@
 /* Snapshot of the live plan taken 2026-11-30. The live copy in the database is the source of truth. */
 const DEFAULT_STATE = {
  "event": {
-  "coords": "",
+  "coords": "24.4544611, 54.4051753",
   "dateEn": "४ डिसेम्बर २०२६",
   "dateNe": "४ डिसेम्बर २०२६",
   "feeEn": "प्रति व्यक्ति, किनमेलपछि पक्का हुनेछ।",
   "feeNe": "प्रति व्यक्ति, किनमेलपछि पक्का हुनेछ।",
-  "mapUrl": "https://maps.app.goo.gl/PzPuq6K73VSUdez98",
+  "mapUrl": "https://www.google.com/maps?q=24.4544611,54.4051753",
   "practiceEn": "शुक्रबारको क्वायार अभ्यास ५ तारिख शनिबार, सङ्गति अघि चर्चमै हुनेछ।",
   "practiceNe": "शुक्रबारको क्वायार अभ्यास ५ तारिख शनिबार, सङ्गति अघि चर्चमै हुनेछ।",
-  "timeEn": "ठाउँ ओगट्ने टोली ४ बजे · दोस्रो समूह ६ बजेपछि · तेस्रो ७ बजेपछि",
-  "timeNe": "ठाउँ ओगट्ने टोली ४ बजे · दोस्रो समूह ६ बजेपछि · तेस्रो ७ बजेपछि",
+  "timeEn": "ठाउँ ओगट्ने टोली ४ बजे · बाँकी आफ्नो समयअनुसार छिट्टै नै त्यस स्थानमा पुगिदिनु होला।",
+  "timeNe": "ठाउँ ओगट्ने टोली ४ बजे · बाँकी आफ्नो समयअनुसार छिट्टै नै त्यस स्थानमा पुगिदिनु होला।",
   "titleEn": "NRNC कवायर बार्बिक्यु साँझ",
   "titleNe": "NRNC कवायर बार्बिक्यु साँझ",
-  "venueEn": "अल वथबा ताल, अबु धाबी",
-  "venueNe": "अल वथबा ताल, अबु धाबी",
+  "venueEn": "Dolphin Park, Abu Dhabi",
+  "venueNe": "डल्फिन पार्क, अबु धाबी",
   "whoEn": "सबै सदस्य र उनीहरूका जीवनसाथी।",
   "whoNe": "सबै सदस्य र उनीहरूका जीवनसाथी।"
  },
@@ -44,9 +44,9 @@ const DEFAULT_STATE = {
    "id": "i1",
    "ne": "बार्बेक्यु गर्ने जाली",
    "note": "The site has grills",
-   "owner": "Raj Pun Dai",
+   "owner": "Raj Pun",
    "qty": "1",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -55,7 +55,7 @@ const DEFAULT_STATE = {
    "id": "i2",
    "ne": "कोइला",
    "note": "",
-   "owner": "",
+   "owner": "Prajwal",
    "qty": "",
    "status": "todo",
    "type": "shop"
@@ -66,9 +66,9 @@ const DEFAULT_STATE = {
    "id": "i3",
    "ne": "आगो सल्काउने सामग्री र लाइटर",
    "note": "",
-   "owner": "",
+   "owner": "Prithvi BK",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -79,7 +79,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -88,9 +88,9 @@ const DEFAULT_STATE = {
    "id": "i7",
    "ne": "चक्कु र काट्ने बोर्ड",
    "note": "",
-   "owner": "Raj Pun Dai",
+   "owner": "Prakash BK, Raj Pun, Aliya Saru Magar",
    "qty": "2 sets",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -101,7 +101,7 @@ const DEFAULT_STATE = {
    "note": "Marinate: Raj Pun Dai · Buy: shopping team",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -112,7 +112,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -123,7 +123,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -134,7 +134,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -143,7 +143,7 @@ const DEFAULT_STATE = {
    "id": "i13",
    "ne": "मकै",
    "note": "",
-   "owner": "",
+   "owner": "Prajwal",
    "qty": "",
    "status": "todo",
    "type": "shop"
@@ -156,7 +156,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -167,7 +167,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -178,7 +178,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -189,7 +189,7 @@ const DEFAULT_STATE = {
    "note": "योजनामा  छैन तर राख्ने कि नराख्ने निर्णय गरौंला",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -200,7 +200,7 @@ const DEFAULT_STATE = {
    "note": "Sugar, milk, tea, coffee",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -211,7 +211,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -220,9 +220,9 @@ const DEFAULT_STATE = {
    "id": "i22",
    "ne": "केटलि",
    "note": "",
-   "owner": "",
+   "owner": "Raj Pun",
    "qty": "1",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -231,9 +231,9 @@ const DEFAULT_STATE = {
    "id": "i23",
    "ne": "थर्मस र फ्लास्क",
    "note": "Volunteers",
-   "owner": "",
+   "owner": "James Gurung, Sunita Gurung, Raj Pun, Anu Rai",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -242,7 +242,7 @@ const DEFAULT_STATE = {
    "id": "i24",
    "ne": "पिउने पानी | दाखरस र मद्य उपलब्ध हुनेछैन।",
    "note": "",
-   "owner": "प्रज्वल",
+   "owner": "Prajwal",
    "qty": "",
    "status": "todo",
    "type": "shop"
@@ -255,7 +255,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -266,7 +266,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -275,7 +275,7 @@ const DEFAULT_STATE = {
    "id": "i27",
    "ne": "फोहोर फाल्ने झोला",
    "note": "",
-   "owner": "",
+   "owner": "Prajwal",
    "qty": "",
    "status": "todo",
    "type": "shop"
@@ -286,9 +286,9 @@ const DEFAULT_STATE = {
    "id": "i28",
    "ne": "चटाई",
    "note": "For kids and extra seating",
-   "owner": "",
+   "owner": "Raj Pun",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -297,9 +297,9 @@ const DEFAULT_STATE = {
    "id": "i29",
    "ne": "बत्ती र पावर ब्याङ्क",
    "note": "Volunteers",
-   "owner": "",
+   "owner": "पा. सोम केसी, Adam Thapa",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -308,9 +308,9 @@ const DEFAULT_STATE = {
    "id": "i30",
    "ne": "ब्लुटुथ स्पिकर",
    "note": "Volunteers",
-   "owner": "",
+   "owner": "Prakash BK, James Gurung",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -319,9 +319,9 @@ const DEFAULT_STATE = {
    "id": "i31",
    "ne": "कुर्सी",
    "note": "Volunteers",
-   "owner": "",
+   "owner": "पा. सोम केसी, Adam Thapa, Aliya Saru Magar",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -330,9 +330,9 @@ const DEFAULT_STATE = {
    "id": "i35",
    "ne": "खेल र सामग्री",
    "note": "Depends on which games we pick. Details later.",
-   "owner": "प्रकाश",
+   "owner": "Prakash BK",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   }
  ],
@@ -348,10 +348,6 @@ const DEFAULT_STATE = {
   {
    "en": "Beef",
    "ne": "गाईको मासु"
-  },
-  {
-   "en": "Sausage",
-   "ne": "ससेज"
   },
   {
    "en": "Corn",
@@ -386,7 +382,7 @@ const DEFAULT_STATE = {
    "ne": "तातो सुप"
   }
  ],
- "rev": 85,
+ "rev": 95,
  "roles": [
   {
    "en": "Event coordinator",
@@ -422,20 +418,6 @@ const DEFAULT_STATE = {
    "ne": "ठाउँ ओगट्ने (सुकुम्बासी) टोली (४ बजे)",
    "note": "Claim grills and tables near each other",
    "person": "Prajwal, Prithvi, Yukesh, Samuel"
-  },
-  {
-   "en": "चर्च भ्यान ६ बजे",
-   "id": "r7",
-   "ne": "चर्च भ्यान ६ बजे",
-   "note": "2nd batch, after 6 pm from Shabiya Mission Center",
-   "person": "प्रकाश / आदम"
-  },
-  {
-   "en": "यातायात: आमेन भाइ",
-   "id": "r8",
-   "ne": "यातायात: आमेन भाइ",
-   "note": "Departs after 7 pm",
-   "person": "Amen Bhai"
   },
   {
    "en": "कोषाध्यक्ष (अलगै कर उठाउन पाईने छैन)",
@@ -529,25 +511,14 @@ const DEFAULT_STATE = {
   },
   {
    "done": false,
-   "en": "दोस्रो समूह शाबिया मिसन सेन्टरबाट प्रस्थान (चर्च भ्यान)",
-   "hour": 18,
-   "id": "t7",
-   "ne": "दोस्रो समूह शाबिया मिसन सेन्टरबाट प्रस्थान (चर्च भ्यान)",
+   "en": "ठाउँ ओगट्ने टोली बाहेक बाँकी सबै आफ्नो समय र क्षेत्र अनुसार सरसल्लाह गरी आफैं यातायातको व्यवस्था गरेर छिट्टै नै त्यस स्थानमा पुगिदिनु होला।",
+   "hour": 16,
+   "id": "t6b",
+   "ne": "ठाउँ ओगट्ने टोली बाहेक बाँकी सबै आफ्नो समय र क्षेत्र अनुसार सरसल्लाह गरी आफैं यातायातको व्यवस्था गरेर छिट्टै नै त्यस स्थानमा पुगिदिनु होला।",
    "phase": "day",
-   "when": "साँझ ६:०० पछि",
-   "whenNe": "साँझ ६:०० पछि",
-   "who": "Prakash or आदम"
-  },
-  {
-   "done": false,
-   "en": "आमेन भाई, अन्तिममा ढिला आउने टोलीलाई लिएर निस्किनु हुनेछ",
-   "hour": 19,
-   "id": "t8",
-   "ne": "आमेन भाई, अन्तिममा ढिला आउने टोलीलाई लिएर निस्किनु हुनेछ",
-   "phase": "day",
-   "when": "साँझ ७:०० पछि",
-   "whenNe": "साँझ ७:०० पछि",
-   "who": "Amen Bhai"
+   "when": "",
+   "whenNe": "",
+   "who": ""
   },
   {
    "done": false,
@@ -583,6 +554,29 @@ const DEFAULT_STATE = {
  ],
  "typeV": 5,
  "updates": [
+  {
+   "en": "Venue change: Because many people are coming, getting everyone to Al Wathba by transport is difficult, so we have decided to hold tomorrow's barbecue at Dolphin Park in Abu Dhabi. You can see the location by clicking the map button above. If transport can't be arranged, Bus No. 102 stops near the park, so Electra Park, Hamdan and Shabiya participants can travel easily.",
+   "id": "u2",
+   "ne": "हामी धेरै जना भएको कारण अल वाथबा जान यातायातको समस्या हुने भएकोले स्थान परिवर्तन गरी अबु-धाबी कै डल्फिन पार्कमा भोलिको बार्बिक्यु गर्ने निर्णय गरेका छौं। \nस्थान Google Map मा हेर्न माथि नक्शा बटन Click गर्न सक्नु हुनेछ। साथै यातायातको व्यवस्था हुन नसके त्यस पार्क नजिकै १०२ नम्बर बस रोक्ने ठाउँ भएकोले ईलेक्ट्रा पार्क, हमदान र शवियाबाट आउन जान सहज हुने जानकारी पनि गराउन चाहान्छौ।",
+   "ts": "2026-12-03T14:00:00+04:00",
+   "highlight": true,
+   "links": [
+    {
+     "ne": "बस न. १०२ · अबु धाबी सिटीतर्फ जाने स्टप",
+     "url": "https://maps.app.goo.gl/2HFj4sXw6y8LcLA66"
+    },
+    {
+     "ne": "बस न. १०२ · शाबियातर्फ जाने स्टप",
+     "url": "https://maps.app.goo.gl/dhqQTp1PpsJ7ZPFv5"
+    }
+   ]
+  },
+  {
+   "en": "Shopping is almost done. Remaining: coal, corn, trash bags and water. Prajwal is responsible for these.",
+   "id": "u3",
+   "ne": "किनमेल लगभग सकियो। बाँकी: कोइला, मकै, फोहोर फाल्ने झोला र पानी। यी सामानको जिम्मेवारी Prajwal लाई दिइएको छ।",
+   "ts": "2026-12-03T14:20:00+04:00"
+  },
   {
    "en": "जिम्मेवारी बाँडफाँड भयो। कृपया, यहाँ उल्लेख गरिएको समान छ भने लिएर आउनुहोस्, योजना र जिम्मेवारीमा समावेश गर्नेछु। थप सामग्री चाहिए जानकारी पनि गराउनु होला।",
    "id": "umx2bylnixmy",

@@ -1,6 +1,6 @@
 # Choir BBQ plan page
 
-A mobile-first, Nepali-only event page for the church choir BBQ at Al Wathba Lake, Abu Dhabi.
+A mobile-first, Nepali-only event page for the church choir BBQ at Dolphin Park, Abu Dhabi (moved from Al Wathba Lake).
 
 - `shell.html` is the page template (styles, views, owner-only admin).
 - `data_block.js` is the starter plan data. `build` step: replace the `/*DATA*/` marker in `shell.html` with this file to produce `index.html`.

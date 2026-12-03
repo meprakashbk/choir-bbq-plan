@@ -88,6 +88,14 @@ main{max-width:720px;margin:0 auto;padding:6px 16px 8px}
 .block h2{margin:0 0 10px;font-size:19px;font-weight:700;line-height:1.25}
 .facts{margin:0;display:grid;gap:2px}
 .lead{font-size:20px;font-weight:600;line-height:1.35}
+.wrap.venue-alert{padding:18px 16px 48px;position:relative;z-index:1}
+.va-card{background:var(--flame);color:var(--coal);border-radius:16px;padding:18px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.va-card h2{margin:0 0 8px;font-family:var(--disp);font-size:26px;line-height:1.2}
+.va-card p{margin:0 0 14px;font-size:17px;line-height:1.65;white-space:pre-line}
+.va-bus{display:grid;gap:8px;margin-top:4px}
+.va-bus b{font-family:var(--disp);font-size:20px}
+.btn.va-busbtn{background:#fff;color:var(--coal);width:100%;min-height:50px;font-size:16px;border:1.5px solid var(--coal)}
+.btn.va-map{background:var(--coal);color:#fff;width:100%;min-height:56px;font-size:18px}
 .note{background:var(--amber-bg);color:#5A3A00;border-radius:12px;padding:10px 14px;font-size:15px;margin:12px 0}
 .note.err{background:#F9DEDB;color:#7A1F18}
 .fac{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;list-style:none;margin:12px 0 0;padding:0}
@@ -428,7 +436,6 @@ const DISHES = [
   {id:'chicken',g:'grill',img:'img/chicken.jpg',pos:'50% 55%',en:'Chicken',ne:'कुखुरा',alt:'Marinated chicken grilling on a rack'},
   {id:'pork',g:'grill',img:'img/pork.jpg',pos:'60% 45%',en:'Pork',ne:'बङ्गुर',alt:'Pork belly on a charcoal grill'},
   {id:'beef',g:'grill',img:'img/beef.jpg',pos:'50% 40%',en:'Beef',ne:'गाईको मासु',alt:'Beef steaks searing over flames'},
-  {id:'sausage',g:'grill',img:'img/sausage.jpg',pos:'50% 50%',en:'Sausage',ne:'ससेज',alt:'Sausages grilling over coals'},
   {id:'corn',g:'side',img:'img/corn.jpg',pos:'50% 45%',en:'Corn',ne:'मकै',alt:'Grilled corn on the cob'},
   {id:'lettuce',g:'side',img:'img/lettuce.jpg',pos:'50% 50%',en:'Lettuce',ne:'सलाद अनि झारपात',alt:'Fresh lettuce in a bowl'},
   {id:'lemon',g:'side',img:'img/lemon.jpg',pos:'50% 72%',en:'Lemon',ne:'कागती',alt:'A person biting a lemon'},
@@ -781,7 +788,7 @@ function viewHome(d){
   const e = d.event, mapHref = safeUrl(e.mapUrl), st = stats(d);
   const wrap = h('div',{});
   const hero = h('section',{class:'hero on-dark'},
-    h('img',{class:'hero-img',src:'img/sausage.jpg',alt:'',decoding:'async'}),
+    h('img',{class:'hero-img',src:'img/beef.jpg',alt:'',decoding:'async'}),
     h('div',{class:'hero-in'},
       h('span',{class:'sticker'}, e.dateNe||e.dateEn),
       h('h1',{}, e.titleNe||e.titleEn),
@@ -801,15 +808,20 @@ function viewHome(d){
     h('div',{class:'part'},
       partBtn('bring','bring','bag','ल्याउने सामान',st.free,st.bring.length,'वटा बाँकी',pct(st.bring.length-st.free,st.bring.length)),
       partBtn('shop','shop','cart','किनमेल सूची',st.shopDone,st.shop.length,'वटा किनियो',pct(st.shopDone,st.shop.length))));
-  wrap.append(hero, ticket, h('a',{class:'cta-join',href:'#join'},'आउनुहुन्छ? यहाँ दर्ता गर्नुहोस्'), menuFeature(), gamesBlock(d), part);
-  if (d.updates.length){
-    const u = d.updates[0];
+  const alerts = d.updates.filter(x=>x.highlight).map(x=>h('div',{class:'va-card'},
+    h('h2',{}, bi('Venue changed: Dolphin Park','स्थान परिवर्तन: डल्फिन पार्क')),
+    mapHref?h('a',{class:'btn va-map',href:mapHref,target:'_blank',rel:'noopener noreferrer'}, icon('pin'), 'नक्सामा हेर्नुहोस्'):null,
+    h('p',{}, bi(x.en,x.ne)),
+    (x.links||[]).length?h('div',{class:'va-bus'}, h('b',{},'बस न. १०२ को स्टप'), (x.links||[]).map(l=>h('a',{class:'btn va-busbtn',href:safeUrl(l.url),target:'_blank',rel:'noopener noreferrer'}, icon('pin'), l.ne))):null));
+  wrap.append(hero, alerts.length?h('section',{class:'wrap venue-alert'}, alerts):null, ticket, h('a',{class:'cta-join',href:'#join'},'आउनुहुन्छ? यहाँ दर्ता गर्नुहोस्'), menuFeature(), gamesBlock(d), part);
+  if (d.updates.some(x=>!x.highlight)){
+    const u = d.updates.find(x=>!x.highlight);
     wrap.append(h('section',{class:'wrap news-sec'}, h('h2',{class:'sec-h'},bi('Latest news','पछिल्लो खबर')), h('p',{class:'news-d'},fmtTs(u.ts)), h('p',{class:'news-t'}, bi(u.en,u.ne))));
   }
   return wrap;
 }
 function viewMenu(d){
-  const hero = DISHES.find(x=>x.id==='sausage');
+  const hero = DISHES.find(x=>x.id==='beef');
   const wrap = h('div',{});
   wrap.append(h('section',{class:'menu-hero on-dark'},
     h('img',{src:hero.img,alt:hero.alt,style:'object-position:'+hero.pos}),

@@ -88,6 +88,14 @@ main{max-width:720px;margin:0 auto;padding:6px 16px 8px}
 .block h2{margin:0 0 10px;font-size:19px;font-weight:700;line-height:1.25}
 .facts{margin:0;display:grid;gap:2px}
 .lead{font-size:20px;font-weight:600;line-height:1.35}
+.wrap.venue-alert{padding:18px 16px 48px;position:relative;z-index:1}
+.va-card{background:var(--flame);color:var(--coal);border-radius:16px;padding:18px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.va-card h2{margin:0 0 8px;font-family:var(--disp);font-size:26px;line-height:1.2}
+.va-card p{margin:0 0 14px;font-size:17px;line-height:1.65;white-space:pre-line}
+.va-bus{display:grid;gap:8px;margin-top:4px}
+.va-bus b{font-family:var(--disp);font-size:20px}
+.btn.va-busbtn{background:#fff;color:var(--coal);width:100%;min-height:50px;font-size:16px;border:1.5px solid var(--coal)}
+.btn.va-map{background:var(--coal);color:#fff;width:100%;min-height:56px;font-size:18px}
 .note{background:var(--amber-bg);color:#5A3A00;border-radius:12px;padding:10px 14px;font-size:15px;margin:12px 0}
 .note.err{background:#F9DEDB;color:#7A1F18}
 .fac{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;list-style:none;margin:12px 0 0;padding:0}
@@ -387,20 +395,20 @@ nav.tabs a[aria-current=page]::after{content:"";display:block;width:5px;height:5
 /* Snapshot of the live plan taken 2026-11-30. The live copy in the database is the source of truth. */
 const DEFAULT_STATE = {
  "event": {
-  "coords": "",
+  "coords": "24.4544611, 54.4051753",
   "dateEn": "४ डिसेम्बर २०२६",
   "dateNe": "४ डिसेम्बर २०२६",
   "feeEn": "प्रति व्यक्ति, किनमेलपछि पक्का हुनेछ।",
   "feeNe": "प्रति व्यक्ति, किनमेलपछि पक्का हुनेछ।",
-  "mapUrl": "https://maps.app.goo.gl/PzPuq6K73VSUdez98",
+  "mapUrl": "https://www.google.com/maps?q=24.4544611,54.4051753",
   "practiceEn": "शुक्रबारको क्वायार अभ्यास ५ तारिख शनिबार, सङ्गति अघि चर्चमै हुनेछ।",
   "practiceNe": "शुक्रबारको क्वायार अभ्यास ५ तारिख शनिबार, सङ्गति अघि चर्चमै हुनेछ।",
-  "timeEn": "ठाउँ ओगट्ने टोली ४ बजे · दोस्रो समूह ६ बजेपछि · तेस्रो ७ बजेपछि",
-  "timeNe": "ठाउँ ओगट्ने टोली ४ बजे · दोस्रो समूह ६ बजेपछि · तेस्रो ७ बजेपछि",
+  "timeEn": "ठाउँ ओगट्ने टोली ४ बजे · बाँकी आफ्नो समयअनुसार छिट्टै नै त्यस स्थानमा पुगिदिनु होला।",
+  "timeNe": "ठाउँ ओगट्ने टोली ४ बजे · बाँकी आफ्नो समयअनुसार छिट्टै नै त्यस स्थानमा पुगिदिनु होला।",
   "titleEn": "NRNC कवायर बार्बिक्यु साँझ",
   "titleNe": "NRNC कवायर बार्बिक्यु साँझ",
-  "venueEn": "अल वथबा ताल, अबु धाबी",
-  "venueNe": "अल वथबा ताल, अबु धाबी",
+  "venueEn": "Dolphin Park, Abu Dhabi",
+  "venueNe": "डल्फिन पार्क, अबु धाबी",
   "whoEn": "सबै सदस्य र उनीहरूका जीवनसाथी।",
   "whoNe": "सबै सदस्य र उनीहरूका जीवनसाथी।"
  },
@@ -430,9 +438,9 @@ const DEFAULT_STATE = {
    "id": "i1",
    "ne": "बार्बेक्यु गर्ने जाली",
    "note": "The site has grills",
-   "owner": "Raj Pun Dai",
+   "owner": "Raj Pun",
    "qty": "1",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -441,7 +449,7 @@ const DEFAULT_STATE = {
    "id": "i2",
    "ne": "कोइला",
    "note": "",
-   "owner": "",
+   "owner": "Prajwal",
    "qty": "",
    "status": "todo",
    "type": "shop"
@@ -452,9 +460,9 @@ const DEFAULT_STATE = {
    "id": "i3",
    "ne": "आगो सल्काउने सामग्री र लाइटर",
    "note": "",
-   "owner": "",
+   "owner": "Prithvi BK",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -465,7 +473,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -474,9 +482,9 @@ const DEFAULT_STATE = {
    "id": "i7",
    "ne": "चक्कु र काट्ने बोर्ड",
    "note": "",
-   "owner": "Raj Pun Dai",
+   "owner": "Prakash BK, Raj Pun, Aliya Saru Magar",
    "qty": "2 sets",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -487,7 +495,7 @@ const DEFAULT_STATE = {
    "note": "Marinate: Raj Pun Dai · Buy: shopping team",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -498,7 +506,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -509,7 +517,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -520,7 +528,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -529,7 +537,7 @@ const DEFAULT_STATE = {
    "id": "i13",
    "ne": "मकै",
    "note": "",
-   "owner": "",
+   "owner": "Prajwal",
    "qty": "",
    "status": "todo",
    "type": "shop"
@@ -542,7 +550,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -553,7 +561,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -564,7 +572,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -575,7 +583,7 @@ const DEFAULT_STATE = {
    "note": "योजनामा  छैन तर राख्ने कि नराख्ने निर्णय गरौंला",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -586,7 +594,7 @@ const DEFAULT_STATE = {
    "note": "Sugar, milk, tea, coffee",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -597,7 +605,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -606,9 +614,9 @@ const DEFAULT_STATE = {
    "id": "i22",
    "ne": "केटलि",
    "note": "",
-   "owner": "",
+   "owner": "Raj Pun",
    "qty": "1",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -617,9 +625,9 @@ const DEFAULT_STATE = {
    "id": "i23",
    "ne": "थर्मस र फ्लास्क",
    "note": "Volunteers",
-   "owner": "",
+   "owner": "James Gurung, Sunita Gurung, Raj Pun, Anu Rai",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -628,7 +636,7 @@ const DEFAULT_STATE = {
    "id": "i24",
    "ne": "पिउने पानी | दाखरस र मद्य उपलब्ध हुनेछैन।",
    "note": "",
-   "owner": "प्रज्वल",
+   "owner": "Prajwal",
    "qty": "",
    "status": "todo",
    "type": "shop"
@@ -641,7 +649,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -652,7 +660,7 @@ const DEFAULT_STATE = {
    "note": "",
    "owner": "",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "shop"
   },
   {
@@ -661,7 +669,7 @@ const DEFAULT_STATE = {
    "id": "i27",
    "ne": "फोहोर फाल्ने झोला",
    "note": "",
-   "owner": "",
+   "owner": "Prajwal",
    "qty": "",
    "status": "todo",
    "type": "shop"
@@ -672,9 +680,9 @@ const DEFAULT_STATE = {
    "id": "i28",
    "ne": "चटाई",
    "note": "For kids and extra seating",
-   "owner": "",
+   "owner": "Raj Pun",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -683,9 +691,9 @@ const DEFAULT_STATE = {
    "id": "i29",
    "ne": "बत्ती र पावर ब्याङ्क",
    "note": "Volunteers",
-   "owner": "",
+   "owner": "पा. सोम केसी, Adam Thapa",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -694,9 +702,9 @@ const DEFAULT_STATE = {
    "id": "i30",
    "ne": "ब्लुटुथ स्पिकर",
    "note": "Volunteers",
-   "owner": "",
+   "owner": "Prakash BK, James Gurung",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -705,9 +713,9 @@ const DEFAULT_STATE = {
    "id": "i31",
    "ne": "कुर्सी",
    "note": "Volunteers",
-   "owner": "",
+   "owner": "पा. सोम केसी, Adam Thapa, Aliya Saru Magar",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   },
   {
@@ -716,9 +724,9 @@ const DEFAULT_STATE = {
    "id": "i35",
    "ne": "खेल र सामग्री",
    "note": "Depends on which games we pick. Details later.",
-   "owner": "प्रकाश",
+   "owner": "Prakash BK",
    "qty": "",
-   "status": "todo",
+   "status": "done",
    "type": "bring"
   }
  ],
@@ -734,10 +742,6 @@ const DEFAULT_STATE = {
   {
    "en": "Beef",
    "ne": "गाईको मासु"
-  },
-  {
-   "en": "Sausage",
-   "ne": "ससेज"
   },
   {
    "en": "Corn",
@@ -772,7 +776,7 @@ const DEFAULT_STATE = {
    "ne": "तातो सुप"
   }
  ],
- "rev": 85,
+ "rev": 95,
  "roles": [
   {
    "en": "Event coordinator",
@@ -808,20 +812,6 @@ const DEFAULT_STATE = {
    "ne": "ठाउँ ओगट्ने (सुकुम्बासी) टोली (४ बजे)",
    "note": "Claim grills and tables near each other",
    "person": "Prajwal, Prithvi, Yukesh, Samuel"
-  },
-  {
-   "en": "चर्च भ्यान ६ बजे",
-   "id": "r7",
-   "ne": "चर्च भ्यान ६ बजे",
-   "note": "2nd batch, after 6 pm from Shabiya Mission Center",
-   "person": "प्रकाश / आदम"
-  },
-  {
-   "en": "यातायात: आमेन भाइ",
-   "id": "r8",
-   "ne": "यातायात: आमेन भाइ",
-   "note": "Departs after 7 pm",
-   "person": "Amen Bhai"
   },
   {
    "en": "कोषाध्यक्ष (अलगै कर उठाउन पाईने छैन)",
@@ -915,25 +905,14 @@ const DEFAULT_STATE = {
   },
   {
    "done": false,
-   "en": "दोस्रो समूह शाबिया मिसन सेन्टरबाट प्रस्थान (चर्च भ्यान)",
-   "hour": 18,
-   "id": "t7",
-   "ne": "दोस्रो समूह शाबिया मिसन सेन्टरबाट प्रस्थान (चर्च भ्यान)",
+   "en": "ठाउँ ओगट्ने टोली बाहेक बाँकी सबै आफ्नो समय र क्षेत्र अनुसार सरसल्लाह गरी आफैं यातायातको व्यवस्था गरेर छिट्टै नै त्यस स्थानमा पुगिदिनु होला।",
+   "hour": 16,
+   "id": "t6b",
+   "ne": "ठाउँ ओगट्ने टोली बाहेक बाँकी सबै आफ्नो समय र क्षेत्र अनुसार सरसल्लाह गरी आफैं यातायातको व्यवस्था गरेर छिट्टै नै त्यस स्थानमा पुगिदिनु होला।",
    "phase": "day",
-   "when": "साँझ ६:०० पछि",
-   "whenNe": "साँझ ६:०० पछि",
-   "who": "Prakash or आदम"
-  },
-  {
-   "done": false,
-   "en": "आमेन भाई, अन्तिममा ढिला आउने टोलीलाई लिएर निस्किनु हुनेछ",
-   "hour": 19,
-   "id": "t8",
-   "ne": "आमेन भाई, अन्तिममा ढिला आउने टोलीलाई लिएर निस्किनु हुनेछ",
-   "phase": "day",
-   "when": "साँझ ७:०० पछि",
-   "whenNe": "साँझ ७:०० पछि",
-   "who": "Amen Bhai"
+   "when": "",
+   "whenNe": "",
+   "who": ""
   },
   {
    "done": false,
@@ -969,6 +948,29 @@ const DEFAULT_STATE = {
  ],
  "typeV": 5,
  "updates": [
+  {
+   "en": "Venue change: Because many people are coming, getting everyone to Al Wathba by transport is difficult, so we have decided to hold tomorrow's barbecue at Dolphin Park in Abu Dhabi. You can see the location by clicking the map button above. If transport can't be arranged, Bus No. 102 stops near the park, so Electra Park, Hamdan and Shabiya participants can travel easily.",
+   "id": "u2",
+   "ne": "हामी धेरै जना भएको कारण अल वाथबा जान यातायातको समस्या हुने भएकोले स्थान परिवर्तन गरी अबु-धाबी कै डल्फिन पार्कमा भोलिको बार्बिक्यु गर्ने निर्णय गरेका छौं। \nस्थान Google Map मा हेर्न माथि नक्शा बटन Click गर्न सक्नु हुनेछ। साथै यातायातको व्यवस्था हुन नसके त्यस पार्क नजिकै १०२ नम्बर बस रोक्ने ठाउँ भएकोले ईलेक्ट्रा पार्क, हमदान र शवियाबाट आउन जान सहज हुने जानकारी पनि गराउन चाहान्छौ।",
+   "ts": "2026-12-03T14:00:00+04:00",
+   "highlight": true,
+   "links": [
+    {
+     "ne": "बस न. १०२ · अबु धाबी सिटीतर्फ जाने स्टप",
+     "url": "https://maps.app.goo.gl/2HFj4sXw6y8LcLA66"
+    },
+    {
+     "ne": "बस न. १०२ · शाबियातर्फ जाने स्टप",
+     "url": "https://maps.app.goo.gl/dhqQTp1PpsJ7ZPFv5"
+    }
+   ]
+  },
+  {
+   "en": "Shopping is almost done. Remaining: coal, corn, trash bags and water. Prajwal is responsible for these.",
+   "id": "u3",
+   "ne": "किनमेल लगभग सकियो। बाँकी: कोइला, मकै, फोहोर फाल्ने झोला र पानी। यी सामानको जिम्मेवारी Prajwal लाई दिइएको छ।",
+   "ts": "2026-12-03T14:20:00+04:00"
+  },
   {
    "en": "जिम्मेवारी बाँडफाँड भयो। कृपया, यहाँ उल्लेख गरिएको समान छ भने लिएर आउनुहोस्, योजना र जिम्मेवारीमा समावेश गर्नेछु। थप सामग्री चाहिए जानकारी पनि गराउनु होला।",
    "id": "umx2bylnixmy",
@@ -1027,7 +1029,6 @@ const DISHES = [
   {id:'chicken',g:'grill',img:'img/chicken.jpg',pos:'50% 55%',en:'Chicken',ne:'कुखुरा',alt:'Marinated chicken grilling on a rack'},
   {id:'pork',g:'grill',img:'img/pork.jpg',pos:'60% 45%',en:'Pork',ne:'बङ्गुर',alt:'Pork belly on a charcoal grill'},
   {id:'beef',g:'grill',img:'img/beef.jpg',pos:'50% 40%',en:'Beef',ne:'गाईको मासु',alt:'Beef steaks searing over flames'},
-  {id:'sausage',g:'grill',img:'img/sausage.jpg',pos:'50% 50%',en:'Sausage',ne:'ससेज',alt:'Sausages grilling over coals'},
   {id:'corn',g:'side',img:'img/corn.jpg',pos:'50% 45%',en:'Corn',ne:'मकै',alt:'Grilled corn on the cob'},
   {id:'lettuce',g:'side',img:'img/lettuce.jpg',pos:'50% 50%',en:'Lettuce',ne:'सलाद अनि झारपात',alt:'Fresh lettuce in a bowl'},
   {id:'lemon',g:'side',img:'img/lemon.jpg',pos:'50% 72%',en:'Lemon',ne:'कागती',alt:'A person biting a lemon'},
@@ -1380,7 +1381,7 @@ function viewHome(d){
   const e = d.event, mapHref = safeUrl(e.mapUrl), st = stats(d);
   const wrap = h('div',{});
   const hero = h('section',{class:'hero on-dark'},
-    h('img',{class:'hero-img',src:'img/sausage.jpg',alt:'',decoding:'async'}),
+    h('img',{class:'hero-img',src:'img/beef.jpg',alt:'',decoding:'async'}),
     h('div',{class:'hero-in'},
       h('span',{class:'sticker'}, e.dateNe||e.dateEn),
       h('h1',{}, e.titleNe||e.titleEn),
@@ -1400,15 +1401,20 @@ function viewHome(d){
     h('div',{class:'part'},
       partBtn('bring','bring','bag','ल्याउने सामान',st.free,st.bring.length,'वटा बाँकी',pct(st.bring.length-st.free,st.bring.length)),
       partBtn('shop','shop','cart','किनमेल सूची',st.shopDone,st.shop.length,'वटा किनियो',pct(st.shopDone,st.shop.length))));
-  wrap.append(hero, ticket, h('a',{class:'cta-join',href:'#join'},'आउनुहुन्छ? यहाँ दर्ता गर्नुहोस्'), menuFeature(), gamesBlock(d), part);
-  if (d.updates.length){
-    const u = d.updates[0];
+  const alerts = d.updates.filter(x=>x.highlight).map(x=>h('div',{class:'va-card'},
+    h('h2',{}, bi('Venue changed: Dolphin Park','स्थान परिवर्तन: डल्फिन पार्क')),
+    mapHref?h('a',{class:'btn va-map',href:mapHref,target:'_blank',rel:'noopener noreferrer'}, icon('pin'), 'नक्सामा हेर्नुहोस्'):null,
+    h('p',{}, bi(x.en,x.ne)),
+    (x.links||[]).length?h('div',{class:'va-bus'}, h('b',{},'बस न. १०२ को स्टप'), (x.links||[]).map(l=>h('a',{class:'btn va-busbtn',href:safeUrl(l.url),target:'_blank',rel:'noopener noreferrer'}, icon('pin'), l.ne))):null));
+  wrap.append(hero, alerts.length?h('section',{class:'wrap venue-alert'}, alerts):null, ticket, h('a',{class:'cta-join',href:'#join'},'आउनुहुन्छ? यहाँ दर्ता गर्नुहोस्'), menuFeature(), gamesBlock(d), part);
+  if (d.updates.some(x=>!x.highlight)){
+    const u = d.updates.find(x=>!x.highlight);
     wrap.append(h('section',{class:'wrap news-sec'}, h('h2',{class:'sec-h'},bi('Latest news','पछिल्लो खबर')), h('p',{class:'news-d'},fmtTs(u.ts)), h('p',{class:'news-t'}, bi(u.en,u.ne))));
   }
   return wrap;
 }
 function viewMenu(d){
-  const hero = DISHES.find(x=>x.id==='sausage');
+  const hero = DISHES.find(x=>x.id==='beef');
   const wrap = h('div',{});
   wrap.append(h('section',{class:'menu-hero on-dark'},
     h('img',{src:hero.img,alt:hero.alt,style:'object-position:'+hero.pos}),
